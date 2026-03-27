@@ -1,0 +1,11 @@
+<div class="mx-auto max-w-2xl rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-2xl shadow-black/20 backdrop-blur">
+  <p class="text-sm font-black uppercase tracking-[0.28em] text-sky-200">Create account</p>
+  <h1 class="mt-4 text-4xl font-black">Join the timeline.</h1>
+
+  <%= render "form", user: @user, submit_label: "Create Account" %>
+
+  <p class="mt-6 text-sm text-slate-300">
+    Already have an account?
+    <%= link_to "Log in", new_session_path, class: "font-semibold text-sky-300 hover:text-sky-200" %>
+  </p>
+</div>

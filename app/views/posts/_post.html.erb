@@ -1,0 +1,27 @@
+<article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm shadow-slate-100">
+  <div class="flex items-start gap-4">
+    <%= avatar_badge(post.user, size: "h-12 w-12") %>
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <%= link_to post.user.name, user_path(post.user), class: "font-black text-slate-950 hover:text-sky-600" %>
+          <span class="ml-2 text-sm text-slate-500">@<%= post.user.username %></span>
+          <span class="ml-2 text-sm text-slate-400"><%= time_ago_in_words(post.created_at) %> ago</span>
+        </div>
+        <% if current_user == post.user %>
+          <%= button_to "Delete", post_path(post), method: :delete, class: "rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600" %>
+        <% end %>
+      </div>
+
+      <p class="mt-3 whitespace-pre-wrap leading-8 text-slate-700"><%= post.content %></p>
+
+      <div class="mt-5 flex items-center gap-4">
+        <% if current_user.liked?(post) %>
+          <%= button_to "Liked · #{post.likes.count}", post_like_path(post), method: :delete, class: "rounded-full bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-600 transition hover:bg-rose-100" %>
+        <% else %>
+          <%= button_to "Like · #{post.likes.count}", post_like_path(post), class: "rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</article>
